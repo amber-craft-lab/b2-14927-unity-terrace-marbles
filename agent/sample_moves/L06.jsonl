@@ -1,0 +1,11 @@
+{"cmd":"reset","level":"L06"}
+{"cmd":"observe"}
+{"cmd":"place","item":"plank","x":-5.9,"y":2.4,"angle":-30}
+{"cmd":"place","item":"weight1","x":-4.45,"y":1.3,"angle":0}
+{"cmd":"run"}
+{"cmd":"reset"}
+{"cmd":"remove","id":1}
+{"cmd":"remove","id":2}
+{"cmd":"place","item":"spring","x":-6.6,"y":-3.3,"angle":-15}
+{"cmd":"place","item":"weight2","x":1.0,"y":-1.36,"angle":0}
+{"cmd":"run"}

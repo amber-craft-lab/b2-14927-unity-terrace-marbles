@@ -1,0 +1,5 @@
+{"cmd":"reset","level":"L01"}
+{"cmd":"observe"}
+{"cmd":"place","item":"plank","x":-5.5,"y":2.4,"angle":-30}
+{"cmd":"place","item":"plank","x":-2.5,"y":0.4,"angle":-15}
+{"cmd":"run"}

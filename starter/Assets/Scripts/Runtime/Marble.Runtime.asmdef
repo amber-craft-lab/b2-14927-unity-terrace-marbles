@@ -1,0 +1,6 @@
+{
+    "name": "Marble.Runtime",
+    "rootNamespace": "Marble",
+    "references": [],
+    "autoReferenced": true
+}

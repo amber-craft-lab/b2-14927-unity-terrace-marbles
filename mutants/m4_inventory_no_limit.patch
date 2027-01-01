@@ -1,0 +1,14 @@
+diff --git a/Assets/Scripts/Runtime/PlacementRules.cs b/Assets/Scripts/Runtime/PlacementRules.cs
+index 3350a63..95148c0 100644
+--- a/Assets/Scripts/Runtime/PlacementRules.cs
++++ b/Assets/Scripts/Runtime/PlacementRules.cs
+@@ -105,8 +105,7 @@ namespace Marble
+             candidate = null;
+             if (State != GameState.Build) return PlacementCodes.NotInBuild;
+             if (!Items.IsKnown(item)) return PlacementCodes.UnknownItem;
+-            if (Remaining(item) <= 0) return PlacementCodes.InventoryEmpty;
+-
++            
+             candidate = new Placement { item = item, x = x, y = y, angle = SnapAngle(angle) };
+             return Validate(candidate, null);
+         }

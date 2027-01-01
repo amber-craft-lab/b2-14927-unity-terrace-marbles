@@ -1,0 +1,14 @@
+diff --git a/Assets/Scripts/Runtime/GoalJudge.cs b/Assets/Scripts/Runtime/GoalJudge.cs
+index 541953f..790f3df 100644
+--- a/Assets/Scripts/Runtime/GoalJudge.cs
++++ b/Assets/Scripts/Runtime/GoalJudge.cs
+@@ -24,8 +24,7 @@ namespace Marble
+         public bool Evaluate(Vector2 position, float speed)
+         {
+             if (Won) return true;
+-            HeldSteps = zone.Contains(position) && speed < MaxSpeed ? HeldSteps + 1 : 0;
+-            if (HeldSteps >= RequiredSteps) Won = true;
++            if (zone.Contains(position)) Won = true;
+             return Won;
+         }
+     }

@@ -1,0 +1,31 @@
+id,requirement,check,threshold
+R01,State machine Boot-Build-Simulate-Win/Fail-Build with pause and build-only placement,RulesTests.State_FullCycle;MechanismTests.Pause_HoldsTheSimulation,all transitions; NOT_IN_BUILD outside Build
+R02,Fixed 0.02 s scripted physics independent of frame rate,RulesTests.SimClock_30And144FpsStepCountsDifferByAtMostOne,step difference <= 1 over 3 s
+R03,Plank angle snaps to 15 degrees,RulesTests.Angle_SnapsTo15Degrees,multiples of 15
+R04,Plank friction 0.4,MechanismTests.Plank_FrictionIsPointFour,0.4
+R05,Overlap with fixed geometry is rejected,RulesTests.Overlap_FixedGeometryReturnsOverlapFixed,OVERLAP_FIXED
+R06,Placement beyond inventory is rejected,RulesTests.Inventory_LimitReturnsInventoryEmpty,INVENTORY_EMPTY
+R07,Seesaw hinge limit and mass times arm direction,MechanismTests.Seesaw_HeavierMomentDropsAndStopsAtLimit;RulesTests.Seesaw_MomentIsMassTimesArm,+/-20 degrees within 1; equal moments level
+R08,Weights of 1/2/4 kg snap into 0.5/1.0/1.5 m slots,RulesTests.Weight_NearSlotSnapsIntoIt,one weight per slot
+R09,Restart destroys and rebuilds bodies,MechanismTests.Reset_RestoresJointAngleAndVelocities,angle and velocity 0
+R10,Spring outgoing normal speed min(9;0.9 x incoming) with tangent kept,MechanismTests.Spring_BounceSpeedIsCappedAndTangentKept;RulesTests.Spring_ReflectFormula,within 0.05 m/s
+R11,Pressure plate needs 1.5 kg for 10 consecutive steps,MechanismTests.Plate_ClosedAtStepNineOpenAtStepTen,closed at 9; open at 10
+R12,A single 1 kg marble never opens the plate,MechanismTests.Plate_SingleMarbleNeverOpens;MechanismTests.Plate_MarbleAndOneKilogramWeightOpens,1 kg closed; 2 kg open
+R13,Cup needs speed below 0.3 m/s for 25 steps,RulesTests.Goal_NeedsTwentyFiveConsecutiveSlowSteps;MechanismTests.Goal_RestingMarbleWinsAfterTwentyFiveSteps,25 steps
+R14,A 1 m/s pass through the cup does not settle,MechanismTests.Goal_FastPassAtOneMetrePerSecondDoesNotSettle,no Win
+R15,Failure on leaving field / all asleep over 2 s / 750 steps,MechanismTests.Fail_LeavingTheFieldReportsOutOfBounds;MechanismTests.Fail_RestingMarbleReportsAllAsleep;MechanismTests.Fail_TimesOutAtStepSevenHundredFifty,OUT_OF_BOUNDS; ALL_ASLEEP > 100 steps; TIMEOUT at 750
+R16,Six level files validate against the schema,RulesTests.Level_LoadsAndValidates,6 of 6
+R17,Loader rejects bad types / ranges / item names,RulesTests.Loader_RejectsBadInput,specific error code
+R18,Damaged save data falls back to fresh progress,RulesTests.Save_DamagedRecordFallsBackToFreshProgress,empty progress
+R19,Every level solution wins,LevelTests.Solution_Wins,6 of 6
+R20,Level 6 offers two routes,LevelTests.Solution_SecondRouteOfLevelSixWins;RulesTests.Level_SixHasTwoRoutes,both win
+R21,At least two decoys per level and all fail,LevelTests.Decoys_AllFail,>= 2 per level; 0 wins
+R22,Perturbation robustness of solutions,LevelTests.Perturbation_AtLeastSevenOfNine,>= 7 of 9 at +/-0.05 m
+R23,Twenty restarts give the same outcome,LevelTests.Restart_TwentyTimesSameOutcome,same steps and position
+R24,Agent protocol exit code 0 on success,AgentBridgeTests.Agent_SolvedLevelExitsZeroWithFullScore;tools/play.ps1,exit 0; score 100
+R25,Agent exit code 1 on failure or illegal command,AgentBridgeTests.Agent_UnsolvedLevelExitsOne;AgentBridgeTests.Agent_IllegalCommandExitsOne,exit 1
+R26,Rubric deducts for retry without adjustment,AgentBridgeTests.Agent_RetryAfterFailureWithoutChangeLosesAdaptationPoints,adaptation 0
+R27,Mutants are caught and the alternative implementation passes,tools/mutants.ps1,5 of 5 caught; alt 0 failed
+R28,Windows and WebGL builds with files under 45 MB,tools/build.ps1,every file < 45 MB
+R29,WebGL first level is playable with no console errors,tools/verify_webgl.mjs,Win; 0 errors
+R30,No private data and hashes match the manifest,tools/check_sources.py,0 findings

@@ -1,0 +1,167 @@
+Terrace Marbles acceptance run, Unity 6000.7.1f1, 2027-01-01 06:13
+
+===== [1] python tools/check_layout.py
+required=69 sharedStarterFiles=118 largest=builds/Windows/UnityPlayer.dll (38.7 MB)
+check_layout PASS
+----- [1] exit=0 expected=0 as expected (1s)
+
+===== [2] python tools/check_trace.py
+rows=30 testsInSource=39
+check_trace PASS
+----- [2] exit=0 expected=0 as expected (0s)
+
+===== [3] python tools/check_sources.py
+textScanned=331 binaryScanned=129 manifestEntries=77
+check_sources PASS
+----- [3] exit=0 expected=0 as expected (3s)
+
+===== [4] powershell -NoProfile -ExecutionPolicy Bypass -File tools/test.ps1 -Project reference
+[reference] EditMode total=34 passed=34 failed=0 editorExit=0
+[reference] PlayMode total=47 passed=47 failed=0 editorExit=0
+[reference] SUMMARY total=81 passed=81 failed=0 missingResults=0 => PASS
+----- [4] exit=0 expected=0 as expected (14s)
+
+===== [5] powershell -NoProfile -ExecutionPolicy Bypass -File tools/test.ps1 -Project starter
+[starter] EditMode total=34 passed=18 failed=16 editorExit=2
+  FAILED Marble.Tests.RulesTests.Angle_SnapsTo15Degrees(7.0f,0.0f)
+  FAILED Marble.Tests.RulesTests.Angle_SnapsTo15Degrees(8.0f,15.0f)
+  FAILED Marble.Tests.RulesTests.Angle_SnapsTo15Degrees(-22.0f,-15.0f)
+  FAILED Marble.Tests.RulesTests.Angle_SnapsTo15Degrees(-23.0f,-30.0f)
+  FAILED Marble.Tests.RulesTests.Angle_SnapsTo15Degrees(100.0f,105.0f)
+  FAILED Marble.Tests.RulesTests.Goal_NeedsTwentyFiveConsecutiveSlowSteps
+  FAILED Marble.Tests.RulesTests.Inventory_LimitReturnsInventoryEmpty
+  FAILED Marble.Tests.RulesTests.Overlap_BetweenItemsIsRejected
+  FAILED Marble.Tests.RulesTests.Overlap_FixedGeometryReturnsOverlapFixed
+  FAILED Marble.Tests.RulesTests.Seesaw_MomentIsMassTimesArm
+  FAILED Marble.Tests.RulesTests.SimClock_30And144FpsStepCountsDifferByAtMostOne
+  FAILED Marble.Tests.RulesTests.Spring_ReflectFormula(0.0f,-5.0f,0.0f,4.5f)
+  FAILED Marble.Tests.RulesTests.Spring_ReflectFormula(3.0f,-6.0f,3.0f,5.4f)
+  FAILED Marble.Tests.RulesTests.Spring_ReflectFormula(0.0f,-12.0f,0.0f,9.0f)
+  FAILED Marble.Tests.RulesTests.State_FullCycle
+  FAILED Marble.Tests.RulesTests.Weight_NearSlotSnapsIntoIt
+[starter] PlayMode total=47 passed=1 failed=46 editorExit=2
+  FAILED Marble.Tests.AgentBridgeTests.Agent_IllegalCommandExitsOne("{\"cmd\":\"fly\"}","UNKNOWN_COMMAND")
+  FAILED Marble.Tests.AgentBridgeTests.Agent_IllegalCommandExitsOne("this is not json","BAD_COMMAND")
+  FAILED Marble.Tests.AgentBridgeTests.Agent_IllegalCommandExitsOne("{\"cmd\":\"place\",\"item\":\"spring\",\"x\":0,\"y\":0}","INVENTORY_EMPTY")
+  FAILED Marble.Tests.AgentBridgeTests.Agent_IllegalCommandExitsOne("{\"cmd\":\"remove\",\"id\":99}","NOT_FOUND")
+  FAILED Marble.Tests.AgentBridgeTests.Agent_SolvedLevelExitsZeroWithFullScore
+  FAILED Marble.Tests.AgentBridgeTests.Agent_UnsolvedLevelExitsOne
+  FAILED Marble.Tests.LevelTests.Decoys_AllFail("L01")
+  FAILED Marble.Tests.LevelTests.Decoys_AllFail("L02")
+  FAILED Marble.Tests.LevelTests.Decoys_AllFail("L03")
+  FAILED Marble.Tests.LevelTests.Decoys_AllFail("L04")
+  FAILED Marble.Tests.LevelTests.Decoys_AllFail("L05")
+  FAILED Marble.Tests.LevelTests.Decoys_AllFail("L06")
+  FAILED Marble.Tests.LevelTests.Perturbation_AtLeastSevenOfNine("L01")
+  FAILED Marble.Tests.LevelTests.Perturbation_AtLeastSevenOfNine("L02")
+  FAILED Marble.Tests.LevelTests.Perturbation_AtLeastSevenOfNine("L03")
+  FAILED Marble.Tests.LevelTests.Perturbation_AtLeastSevenOfNine("L04")
+  FAILED Marble.Tests.LevelTests.Perturbation_AtLeastSevenOfNine("L05")
+  FAILED Marble.Tests.LevelTests.Perturbation_AtLeastSevenOfNine("L06")
+  FAILED Marble.Tests.LevelTests.Restart_TwentyTimesSameOutcome("L01")
+  FAILED Marble.Tests.LevelTests.Restart_TwentyTimesSameOutcome("L02")
+  FAILED Marble.Tests.LevelTests.Restart_TwentyTimesSameOutcome("L03")
+  FAILED Marble.Tests.LevelTests.Restart_TwentyTimesSameOutcome("L04")
+  FAILED Marble.Tests.LevelTests.Restart_TwentyTimesSameOutcome("L05")
+  FAILED Marble.Tests.LevelTests.Restart_TwentyTimesSameOutcome("L06")
+  FAILED Marble.Tests.LevelTests.Solution_SecondRouteOfLevelSixWins
+  FAILED Marble.Tests.LevelTests.Solution_Wins("L01")
+  FAILED Marble.Tests.LevelTests.Solution_Wins("L02")
+  FAILED Marble.Tests.LevelTests.Solution_Wins("L03")
+  FAILED Marble.Tests.LevelTests.Solution_Wins("L04")
+  FAILED Marble.Tests.LevelTests.Solution_Wins("L05")
+  FAILED Marble.Tests.LevelTests.Solution_Wins("L06")
+  FAILED Marble.Tests.MechanismTests.Fail_LeavingTheFieldReportsOutOfBounds
+  FAILED Marble.Tests.MechanismTests.Fail_RestingMarbleReportsAllAsleep
+  FAILED Marble.Tests.MechanismTests.Fail_TimesOutAtStepSevenHundredFifty
+  FAILED Marble.Tests.MechanismTests.Goal_FastPassAtOneMetrePerSecondDoesNotSettle
+  FAILED Marble.Tests.MechanismTests.Goal_RestingMarbleWinsAfterTwentyFiveSteps
+  FAILED Marble.Tests.MechanismTests.Pause_HoldsTheSimulation
+  FAILED Marble.Tests.MechanismTests.Plank_FrictionIsPointFour
+  FAILED Marble.Tests.MechanismTests.Plate_ClosedAtStepNineOpenAtStepTen
+  FAILED Marble.Tests.MechanismTests.Plate_MarbleAndOneKilogramWeightOpens
+  FAILED Marble.Tests.MechanismTests.Plate_SingleMarbleNeverOpens
+  FAILED Marble.Tests.MechanismTests.Reset_RestoresJointAngleAndVelocities
+  FAILED Marble.Tests.MechanismTests.Seesaw_HeavierMomentDropsAndStopsAtLimit
+  FAILED Marble.Tests.MechanismTests.Spring_BounceSpeedIsCappedAndTangentKept(3.0f,-6.0f,5.4f)
+  FAILED Marble.Tests.MechanismTests.Spring_BounceSpeedIsCappedAndTangentKept(0.0f,-5.0f,4.5f)
+  FAILED Marble.Tests.MechanismTests.Spring_BounceSpeedIsCappedAndTangentKept(0.0f,-12.0f,9.0f)
+[starter] SUMMARY total=81 passed=19 failed=62 missingResults=0 => FAIL
+----- [5] exit=1 expected=1 as expected (22s)
+
+===== [6] powershell -NoProfile -ExecutionPolicy Bypass -File tools/mutants.ps1
+  [m1_plate_no_duration] EditMode total=34 passed=34 failed=0 editorExit=0
+  [m1_plate_no_duration] PlayMode total=47 passed=46 failed=1 editorExit=2
+    FAILED Marble.Tests.MechanismTests.Plate_ClosedAtStepNineOpenAtStepTen
+  [m1_plate_no_duration] SUMMARY total=81 passed=80 failed=1 missingResults=0 => FAIL
+m1_plate_no_duration : CAUGHT
+  [m2_goal_no_speed_check] EditMode total=34 passed=33 failed=1 editorExit=2
+    FAILED Marble.Tests.RulesTests.Goal_NeedsTwentyFiveConsecutiveSlowSteps
+  [m2_goal_no_speed_check] PlayMode total=47 passed=45 failed=2 editorExit=2
+    FAILED Marble.Tests.MechanismTests.Goal_FastPassAtOneMetrePerSecondDoesNotSettle
+    FAILED Marble.Tests.MechanismTests.Goal_RestingMarbleWinsAfterTwentyFiveSteps
+  [m2_goal_no_speed_check] SUMMARY total=81 passed=78 failed=3 missingResults=0 => FAIL
+m2_goal_no_speed_check : CAUGHT
+  [m3_reset_keep_joint] EditMode total=34 passed=34 failed=0 editorExit=0
+  [m3_reset_keep_joint] PlayMode total=47 passed=44 failed=3 editorExit=2
+    FAILED Marble.Tests.LevelTests.Restart_TwentyTimesSameOutcome("L03")
+    FAILED Marble.Tests.LevelTests.Restart_TwentyTimesSameOutcome("L05")
+    FAILED Marble.Tests.MechanismTests.Reset_RestoresJointAngleAndVelocities
+  [m3_reset_keep_joint] SUMMARY total=81 passed=78 failed=3 missingResults=0 => FAIL
+m3_reset_keep_joint : CAUGHT
+  [m4_inventory_no_limit] EditMode total=34 passed=33 failed=1 editorExit=2
+    FAILED Marble.Tests.RulesTests.Inventory_LimitReturnsInventoryEmpty
+  [m4_inventory_no_limit] PlayMode total=47 passed=46 failed=1 editorExit=2
+    FAILED Marble.Tests.AgentBridgeTests.Agent_IllegalCommandExitsOne("{\"cmd\":\"place\",\"item\":\"spring\",\"x\":0,\"y\":0}","INVENTORY_EMPTY")
+  [m4_inventory_no_limit] SUMMARY total=81 passed=79 failed=2 missingResults=0 => FAIL
+m4_inventory_no_limit : CAUGHT
+  [m5_variable_dt_physics] EditMode total=34 passed=33 failed=1 editorExit=2
+    FAILED Marble.Tests.RulesTests.SimClock_30And144FpsStepCountsDifferByAtMostOne
+  [m5_variable_dt_physics] PlayMode total=47 passed=46 failed=1 editorExit=2
+    FAILED Marble.Tests.MechanismTests.Pause_HoldsTheSimulation
+  [m5_variable_dt_physics] SUMMARY total=81 passed=79 failed=2 missingResults=0 => FAIL
+m5_variable_dt_physics : CAUGHT
+  alt_solution applied: PressurePlate now uses Physics2D.OverlapBox
+  [alt_solution] EditMode total=34 passed=34 failed=0 editorExit=0
+  [alt_solution] PlayMode total=47 passed=47 failed=0 editorExit=0
+  [alt_solution] SUMMARY total=81 passed=81 failed=0 missingResults=0 => PASS
+MUTANTS caught 5/5; alt_solution PASS
+----- [6] exit=0 expected=0 as expected (300s)
+
+===== [7] powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Targets Windows,WebGL
+Windows build OK: 102 files, 65.1 MB total, largest UnityPlayer.dll 38.7 MB
+WebGL build OK: 11 files, 5.9 MB total, largest WebGL.wasm.unityweb 4.6 MB
+----- [7] exit=0 expected=0 as expected (19s)
+
+===== [8] powershell -NoProfile -ExecutionPolicy Bypass -File tools/play.ps1 -All
+L01 : exit=0 score=100 [pass=60 economy=20 noIllegal=10 adapt=10] runs=Win(191)
+L02 : exit=0 score=100 [pass=60 economy=20 noIllegal=10 adapt=10] runs=Win(245)
+L03 : exit=0 score=100 [pass=60 economy=20 noIllegal=10 adapt=10] runs=Fail(347) Win(178)
+L04 : exit=0 score=100 [pass=60 economy=20 noIllegal=10 adapt=10] runs=Win(213)
+L05 : exit=0 score=100 [pass=60 economy=20 noIllegal=10 adapt=10] runs=Win(203)
+L06 : exit=0 score=100 [pass=60 economy=20 noIllegal=10 adapt=10] runs=Win(242) Win(203)
+RUBRIC mean score 100.0/100 over 6 level(s)
+WEBGL loaded=true levelOpened=true placements=2 firstLevelWon=true consoleErrors=0
+WEBGL PASS
+PLAY PASS
+----- [8] exit=0 expected=0 as expected (28s)
+
+===== SUMMARY
+[1] exit=0 expected=0 as expected (1s)
+[2] exit=0 expected=0 as expected (0s)
+[3] exit=0 expected=0 as expected (3s)
+[4] exit=0 expected=0 as expected (14s)
+[5] exit=1 expected=1 as expected (22s)
+[6] exit=0 expected=0 as expected (300s)
+[7] exit=0 expected=0 as expected (19s)
+[8] exit=0 expected=0 as expected (28s)
+
+===== Re-run of [1] and [3] after the rebuild in [7] (also scans this log)
+> python tools/check_layout.py
+required=69 sharedStarterFiles=118 largest=builds/Windows/UnityPlayer.dll (38.7 MB)
+check_layout PASS
+exit=0
+> python tools/check_sources.py
+textScanned=331 binaryScanned=129 manifestEntries=77
+check_sources PASS
+exit=0

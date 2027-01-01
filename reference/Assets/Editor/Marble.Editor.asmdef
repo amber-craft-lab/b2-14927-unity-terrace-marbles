@@ -1,0 +1,7 @@
+{
+    "name": "Marble.Editor",
+    "rootNamespace": "Marble.EditorTools",
+    "references": ["Marble.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

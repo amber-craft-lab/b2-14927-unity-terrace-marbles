@@ -1,0 +1,24 @@
+{
+  "id": "L03",
+  "name": "Counterweight",
+  "hint": "Hang weights under the beam. Mass times arm decides which side drops.",
+  "par": 1,
+  "fixed": [
+    {"type": "spawn", "x": -3.1, "y": 1.9},
+    {"type": "seesaw", "id": "s1", "x": -1.6, "y": 0.6, "w": 3.6},
+    {"type": "wall", "x": 0.0, "y": -4.4, "w": 17.6, "h": 0.4},
+    {"type": "wall", "x": 2.6, "y": -3.41, "w": 1.1, "h": 1.58},
+    {"type": "cup", "x": 2.6, "y": -2.5, "w": 0.9, "h": 0.5},
+    {"type": "wall", "x": 3.3, "y": -1.0, "w": 0.2, "h": 3.0},
+    {"type": "pot", "x": 4.4, "y": -3.65}
+  ],
+  "inventory": {"weight1": 1, "weight2": 1, "weight4": 1},
+  "solution": [
+    {"item": "weight4", "x": -1.1, "y": 0.24, "angle": 0}
+  ],
+  "decoys": [
+    {"name": "no-weight", "moves": []},
+    {"name": "too-light", "moves": [{"item": "weight1", "x": -0.6, "y": 0.24, "angle": 0}]},
+    {"name": "wrong-side", "moves": [{"item": "weight4", "x": -2.1, "y": 0.24, "angle": 0}]}
+  ]
+}

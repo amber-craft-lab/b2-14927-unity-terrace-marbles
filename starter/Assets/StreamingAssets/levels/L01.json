@@ -1,0 +1,23 @@
+{
+  "id": "L01",
+  "name": "First Slope",
+  "hint": "Tilt the planks so the marble rolls down to the clay cup.",
+  "par": 2,
+  "fixed": [
+    {"type": "spawn", "x": -6.0, "y": 3.4},
+    {"type": "wall", "x": 0.0, "y": -4.4, "w": 17.6, "h": 0.4},
+    {"type": "wall", "x": 1.0, "y": -3.66, "w": 1.0, "h": 1.08},
+    {"type": "cup", "x": 1.0, "y": -3.0, "w": 0.8, "h": 0.5},
+    {"type": "wall", "x": 1.62, "y": -1.8, "w": 0.2, "h": 3.4},
+    {"type": "pot", "x": 2.6, "y": -3.65}
+  ],
+  "inventory": {"plank": 2},
+  "solution": [
+    {"item": "plank", "x": -5.5, "y": 2.4, "angle": -30},
+    {"item": "plank", "x": -2.5, "y": 0.4, "angle": -15}
+  ],
+  "decoys": [
+    {"name": "no-planks", "moves": []},
+    {"name": "plank-leans-left", "moves": [{"item": "plank", "x": -5.8, "y": 2.4, "angle": 30}]}
+  ]
+}

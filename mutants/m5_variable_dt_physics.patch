@@ -1,0 +1,24 @@
+diff --git a/Assets/Scripts/Runtime/SimClock.cs b/Assets/Scripts/Runtime/SimClock.cs
+index 7e376cf..85d2b07 100644
+--- a/Assets/Scripts/Runtime/SimClock.cs
++++ b/Assets/Scripts/Runtime/SimClock.cs
+@@ -24,16 +24,9 @@ namespace Marble
+         public int Advance(float frameDelta)
+         {
+             if (frameDelta <= 0f) return 0;
+-            accumulator += frameDelta;
+-            int taken = 0;
+-            while (accumulator + 1e-6 >= Step)
+-            {
+-                accumulator -= Step;
+-                simulate(Step);
+-                StepCount++;
+-                taken++;
+-            }
+-            return taken;
++            simulate(frameDelta);
++            StepCount++;
++            return 1;
+         }
+ 
+         public void Reset()

@@ -1,0 +1,2 @@
+# Keep bytes as committed: manifest hashes and mutant patches depend on them.
+* -text

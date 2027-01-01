@@ -1,0 +1,13 @@
+diff --git a/Assets/Scripts/Runtime/PressurePlate.cs b/Assets/Scripts/Runtime/PressurePlate.cs
+index 5c9e2d0..5c5677d 100644
+--- a/Assets/Scripts/Runtime/PressurePlate.cs
++++ b/Assets/Scripts/Runtime/PressurePlate.cs
+@@ -51,7 +51,7 @@ namespace Marble
+             CurrentMass = total;
+             if (IsOpen) return;
+             HeldSteps = total >= RequiredMass - 1e-4f ? HeldSteps + 1 : 0;
+-            if (HeldSteps < RequiredSteps) return;
++            if (HeldSteps < 1) return;
+             IsOpen = true;
+             Opened?.Invoke();
+         }

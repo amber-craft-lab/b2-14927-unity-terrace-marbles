@@ -1,0 +1,13 @@
+diff --git a/Assets/Scripts/Runtime/Seesaw.cs b/Assets/Scripts/Runtime/Seesaw.cs
+index 46820a0..a35ff5e 100644
+--- a/Assets/Scripts/Runtime/Seesaw.cs
++++ b/Assets/Scripts/Runtime/Seesaw.cs
+@@ -17,7 +17,7 @@ namespace Marble
+         public float Angle => Mathf.DeltaAngle(0f, Body.rotation);
+ 
+         /// <summary>Angle a freshly rebuilt beam starts at. Restarting always returns it to level.</summary>
+-        public static float RestAngle(float previousAngle) => 0f;
++        public static float RestAngle(float previousAngle) => previousAngle;
+ 
+         /// <summary>Sum of mass times arm, positive when the right side is heavier.</summary>
+         public static float Moment(IEnumerable<Placement> weights, string seesawId)

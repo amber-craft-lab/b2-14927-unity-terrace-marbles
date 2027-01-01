@@ -1,0 +1,22 @@
+# Unity caches and IDE files
+**/Library/
+**/Temp/
+**/Obj/
+**/obj/
+**/Logs/
+**/UserSettings/
+**/*.csproj
+**/*.sln
+**/*.slnx
+.vs/
+
+# Tool output (the acceptance log is kept)
+out/*
+!out/evidence.log
+tools/node_modules/
+tools/package-lock.json
+__pycache__/
+
+# Never ship
+builds/**/*_DoNotShip/
+builds/**/*_BackUpThisFolder_ButDontShipItWithYourGame/

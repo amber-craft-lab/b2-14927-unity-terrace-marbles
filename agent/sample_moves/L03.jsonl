@@ -1,0 +1,9 @@
+{"cmd":"reset","level":"L03"}
+{"cmd":"observe"}
+{"cmd":"place","item":"weight1","x":-0.6,"y":0.24,"angle":0}
+{"cmd":"run"}
+{"cmd":"reset"}
+{"cmd":"observe"}
+{"cmd":"remove","id":1}
+{"cmd":"place","item":"weight4","x":-1.1,"y":0.24,"angle":0}
+{"cmd":"run"}
